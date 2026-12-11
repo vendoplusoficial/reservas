@@ -107,6 +107,10 @@ $$('form[data-paso]').forEach((f) => f.addEventListener('submit', (e) => {
   pasos[id] && pasos[id](f.querySelector('.paso-pie .btn'));
 }));
 
+pantallaConfirmar(sb, {
+  correo: () => $('#i-correo').value.trim(), clave: () => $('#i-clave').value,
+  alEntrar: async (sesion) => { S.sesion = sesion; if (S.datos.nombre) return guardarYoYEntrar(); await cargarYo(); if (S.yo) return abrirInicio(); nav.ir('p-nombre'); },
+});
 async function guardarYoYEntrar() {
   const { data, error: e } = await sb.rpc('cliente_guardar', { p_nombre: S.datos.nombre, p_telefono: S.datos.tel });
   if (e) return error('clave', errorTexto(e));

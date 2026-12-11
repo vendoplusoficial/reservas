@@ -29,7 +29,7 @@ $('#f-entrar').onsubmit = (e) => {
   conCarga($('#b-entrar'), async () => {
     try {
       const r = await entrarOCrear(sb, c, k, { panel: 'admin' });
-      if (r.confirmar) { $('#err').textContent = 'Te mandamos un correo para confirmar la cuenta.'; return; }
+      if (r.confirmar) { $('#err').textContent = 'Confirma tu correo con el enlace que te mandamos y vuelve a tocar Entrar.'; return; }
       await revisarAcceso();
     } catch (er) { $('#err').textContent = errorTexto(er); }
   });

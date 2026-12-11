@@ -305,8 +305,9 @@ function duracionTexto(min) {
 async function entrarOCrear(sb, correo, clave, datos = {}) {
   const r1 = await sb.auth.signInWithPassword({ email: correo, password: clave });
   if (!r1.error) return { sesion: r1.data.session, nuevo: false };
+  if (/Email not confirmed/i.test(r1.error.message)) return { sesion: null, confirmar: true, nuevo: false };
   if (!/Invalid login credentials/i.test(r1.error.message)) throw r1.error;
-  const r2 = await sb.auth.signUp({ email: correo, password: clave, options: { data: datos, emailRedirectTo: location.href.split('#')[0] } });
+  const r2 = await sb.auth.signUp({ email: correo, password: clave, options: { data: datos, emailRedirectTo: location.href.split('#')[0].split('?')[0] + location.search } });
   if (r2.error) throw r2.error;
   if (r2.data.user && (r2.data.user.identities || []).length === 0) throw new Error('Invalid login credentials');
   if (!r2.data.session) return { sesion: null, confirmar: true, nuevo: true };
@@ -319,5 +320,25 @@ function pintarIconos(raiz = document) {
     if (el.dataset.icoListo) return;
     el.insertAdjacentHTML('afterbegin', ico(el.dataset.ico, +(el.dataset.t || 22), +(el.dataset.g || 1.8)));
     el.dataset.icoListo = '1';
+  });
+}
+
+// Pantalla "Revisa tu correo": volver a intentar entrar (por si el enlace del correo no abre) y reenviar
+function pantallaConfirmar(sb, { correo, clave, alEntrar }) {
+  const reintentar = $('#b-ya-confirme'), reenviar = $('#b-reenviar'), err = $('#err-confirma');
+  reintentar.onclick = () => conCarga(reintentar, async () => {
+    const r = await sb.auth.signInWithPassword({ email: correo(), password: clave() });
+    if (r.error) { err.textContent = /not confirmed/i.test(r.error.message) ? 'Todavía no se confirma. Abre el enlace del correo.' : errorTexto(r.error); return; }
+    err.textContent = '';
+    await alEntrar(r.data.session);
+  });
+  reenviar.onclick = () => conCarga(reenviar, async () => {
+    const r = await sb.auth.resend({ type: 'signup', email: correo(), options: { emailRedirectTo: location.href.split('#')[0] } });
+    err.textContent = r.error ? errorTexto(r.error) : '';
+    if (!r.error) aviso('Te mandamos otro correo', 'mensaje');
+  });
+  // Al regresar de abrir el correo, intenta entrar solo
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && document.getElementById('p-confirma')?.classList.contains('activa') && clave()) reintentar.click();
   });
 }

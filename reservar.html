@@ -83,8 +83,13 @@
       <div class="paso-top"></div>
       <div class="vi-grande e" data-ico="mensaje" data-t="30"></div>
       <h1 class="t-xl e" style="--i:1">Revisa tu correo</h1>
-      <p class="t-sub e" style="--i:2">Te mandamos un enlace para confirmar tu cuenta. Ábrelo y regresa aquí.</p>
-      <div class="paso-pie"><button class="btn blanco bloque" data-ir="p-correo" data-atras>Usar otro correo</button></div>
+      <p class="t-sub e" style="--i:2">Te mandamos un enlace para confirmar tu cuenta. Ábrelo y luego toca "Ya lo confirmé".</p>
+      <div class="aviso-error" id="err-confirma"></div>
+      <div class="paso-pie">
+        <button class="btn azul bloque" id="b-ya-confirme">Ya lo confirmé</button>
+        <button class="btn blanco bloque" id="b-reenviar">Reenviar correo</button>
+        <button class="btn bloque" style="background:transparent;color:var(--slate)" data-ir="p-correo" data-atras>Usar otro correo</button>
+      </div>
     </div>
   </section>
 
@@ -107,8 +112,8 @@
 </div>
 
 <script src="vendor/supabase-2.120.0.js"></script>
-<script src="js/comun.js?v=1"></script>
-<script src="js/asistente.js?v=1"></script>
-<script src="js/cliente.js?v=1"></script>
+<script src="js/comun.js?v=2"></script>
+<script src="js/asistente.js?v=2"></script>
+<script src="js/cliente.js?v=2"></script>
 </body>
 </html>

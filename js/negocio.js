@@ -112,6 +112,10 @@ $$('form[data-paso]').forEach((f) => f.addEventListener('submit', (e) => {
   const id = f.closest('.pantalla').id;
   pasos[id] && pasos[id](f.querySelector('.paso-pie .btn'));
 }));
+pantallaConfirmar(sb, {
+  correo: () => $('#i-correo').value.trim(), clave: () => $('#i-clave').value,
+  alEntrar: async (sesion) => { S.sesion = sesion; await cargarNegocio(); if (S.neg) await abrirApp(); else nav.ir('p-nombre'); },
+});
 function error(c, t) {
   const el = $('#err-' + c); if (el) el.textContent = t;
   const i = $('#i-' + c); if (i) i.classList.toggle('error', !!t);
