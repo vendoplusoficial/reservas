@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Reservar cita</title>
+<link rel="preload" href="fuentes/vpinter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fuentes/vpinter-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/cliente.css?v=1">
+</head>
+<body>
+<div class="cargando" id="carga"><i></i></div>
+
+<div class="pantallas">
+
+  <section class="pantalla" id="p-noexiste">
+    <div class="bienvenida lista">
+      <div class="marca" data-ico="alerta" data-t="26"></div>
+      <h1 class="t-xl"><span class="linea">Este enlace no existe</span><span class="linea">Pídele al negocio su enlace para reservar.</span></h1>
+    </div>
+  </section>
+
+  <!-- Primera vez -->
+  <section class="pantalla" id="p-hola">
+    <div class="bienvenida" id="hola">
+      <div class="marca" data-ico="calendario" data-t="28"></div>
+      <h1 class="t-hero"><span class="linea">Hola</span><span class="linea" id="hola-neg">Reserva tu cita</span></h1>
+      <div class="btn-wrap">
+        <button class="btn azul bloque" id="b-reservar">Reservar cita</button>
+        <button class="btn bloque link-sec" id="b-tengo">Ya tengo cuenta</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pantalla" id="p-nombre">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-hola" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:25%"><i></i></div></div>
+      <h1 class="t-xl e">¿Cómo te llamas?</h1>
+      <p class="t-sub e" style="--i:1">Así te identifica el negocio.</p>
+      <input class="input grande e" style="--i:2" id="i-nombre" maxlength="80" autocomplete="name" placeholder="Tu nombre" autofocus>
+      <div class="aviso-error" id="err-nombre"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-tel">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-nombre" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:50%"><i></i></div></div>
+      <h1 class="t-xl e">¿Cuál es tu WhatsApp?</h1>
+      <p class="t-sub e" style="--i:1">Para avisarte si tu cita cambia.</p>
+      <input class="input grande e" style="--i:2" id="i-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Número a 10 dígitos" autofocus>
+      <div class="aviso-error" id="err-tel"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-correo">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" id="atras-correo" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:75%"><i></i></div></div>
+      <h1 class="t-xl e">Tu correo electrónico</h1>
+      <p class="t-sub e" style="--i:1">Con él vuelves a entrar desde otro celular.</p>
+      <input class="input grande e" style="--i:2" id="i-correo" type="email" inputmode="email" autocomplete="email" placeholder="Correo electrónico" autofocus>
+      <div class="aviso-error" id="err-correo"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-clave">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-correo" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:92%"><i></i></div></div>
+      <h1 class="t-xl e">Crea tu contraseña</h1>
+      <p class="t-sub e" style="--i:1">Si ya tienes cuenta, escribe la tuya.</p>
+      <input class="input grande e" style="--i:2" id="i-clave" type="password" autocomplete="current-password" minlength="6" placeholder="Contraseña" autofocus>
+      <div class="aviso-error" id="err-clave"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Entrar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-confirma">
+    <div class="paso">
+      <div class="paso-top"></div>
+      <div class="vi-grande e" data-ico="mensaje" data-t="30"></div>
+      <h1 class="t-xl e" style="--i:1">Revisa tu correo</h1>
+      <p class="t-sub e" style="--i:2">Te mandamos un enlace para confirmar tu cuenta. Ábrelo y regresa aquí.</p>
+      <div class="paso-pie"><button class="btn blanco bloque" data-ir="p-correo" data-atras>Usar otro correo</button></div>
+    </div>
+  </section>
+
+  <!-- Ya registrado -->
+  <section class="pantalla" id="p-inicio">
+    <div class="inicio">
+      <header class="ini-top">
+        <div class="ini-neg"><span class="ini-neg-ico" id="neg-ico"></span><span id="neg-nombre"></span></div>
+        <button class="ico-btn" id="b-salir" aria-label="Salir" data-ico="salir"></button>
+      </header>
+      <h1 class="t-hero ini-hola"><span class="e">Hola de nuevo,</span><span class="e" style="--i:1" id="ini-nombre"></span></h1>
+      <button class="agendar e" style="--i:2" id="b-agendar">
+        <span class="ag-ico" data-ico="calendario" data-t="26"></span>
+        <span class="ag-txt"><b>Toca para agendar tu cita</b><small id="ag-sub"></small></span>
+        <span class="ag-flecha" data-ico="adelante"></span>
+      </button>
+      <div class="e" style="--i:3" id="mis-citas"></div>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="js/comun.js?v=1"></script>
+<script src="js/asistente.js?v=1"></script>
+<script src="js/cliente.js?v=1"></script>
+</body>
+</html>

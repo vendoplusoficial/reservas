@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Reservas · Administrador</title>
+<link rel="preload" href="fuentes/vpinter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fuentes/vpinter-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/admin.css?v=1">
+</head>
+<body>
+<div class="cargando" id="carga"><i></i></div>
+
+<div class="pantallas">
+  <section class="pantalla" id="p-entrar">
+    <form class="paso" id="f-entrar">
+      <div class="paso-top"></div>
+      <div class="adm-marca e" data-ico="grafica" data-t="26"></div>
+      <h1 class="t-xl e" style="--i:1">Administrador</h1>
+      <p class="t-sub e" style="--i:2">Entra con tu cuenta de administrador.</p>
+      <label class="campo e" style="--i:3"><span>Correo</span><input class="input" id="i-correo" type="email" autocomplete="email" placeholder="Correo electrónico" autofocus></label>
+      <label class="campo e" style="--i:4"><span>Contraseña</span><input class="input" id="i-clave" type="password" autocomplete="current-password" placeholder="Contraseña"></label>
+      <div class="aviso-error" id="err"></div>
+      <div class="paso-pie"><button class="btn azul bloque" id="b-entrar">Entrar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-sinacceso">
+    <div class="paso">
+      <div class="paso-top"></div>
+      <div class="adm-marca e" data-ico="alerta" data-t="26"></div>
+      <h1 class="t-xl e" style="--i:1">Sin acceso</h1>
+      <p class="t-sub e" style="--i:2" id="sin-txt">Esta cuenta todavía no es administradora.</p>
+      <div class="paso-pie"><button class="btn blanco bloque" id="b-salir2">Usar otra cuenta</button></div>
+    </div>
+  </section>
+
+  <section class="pantalla" id="p-panel">
+    <header class="adm-top">
+      <div class="adm-top-in">
+        <div><h1 class="t-lg">Panel</h1><span class="t-mini" id="adm-fecha"></span></div>
+        <div class="adm-top-acc">
+          <button class="ico-btn borde" id="b-recargar" aria-label="Actualizar" data-ico="reloj"></button>
+          <button class="ico-btn borde" id="b-salir" aria-label="Salir" data-ico="salir"></button>
+        </div>
+      </div>
+    </header>
+    <main class="adm-main">
+      <div class="kpis" id="kpis"></div>
+      <div class="adm-grid">
+        <section class="caja" id="ingresos"></section>
+        <section class="caja" id="vencen"></section>
+      </div>
+      <section class="caja">
+        <div class="caja-cab"><h2 class="t-md">Negocios</h2>
+          <div class="buscar"><span data-ico="buscar" data-t="18"></span><input class="input" id="i-buscar" placeholder="Buscar negocio o correo"></div></div>
+        <div class="filtros" id="filtros">
+          <button class="chip on" data-f="todos">Todos</button><button class="chip" data-f="pro">Pro</button><button class="chip" data-f="basico">Básico</button><button class="chip" data-f="vence">Por vencer</button>
+        </div>
+        <div class="tabla" id="tabla"></div>
+      </section>
+    </main>
+  </section>
+</div>
+
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="js/comun.js?v=1"></script>
+<script src="js/admin.js?v=1"></script>
+</body>
+</html>

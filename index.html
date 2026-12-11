@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Reservas · Negocio</title>
+<link rel="preload" href="fuentes/vpinter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fuentes/vpinter-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/negocio.css?v=1">
+</head>
+<body>
+<div class="cargando" id="carga"><i></i></div>
+
+<div class="pantallas" id="pantallas">
+
+  <!-- Bienvenida -->
+  <section class="pantalla" id="p-hola">
+    <div class="bienvenida" id="hola">
+      <div class="marca" data-ico="calendario" data-t="28"></div>
+      <h1 class="t-hero"><span class="linea">Hola, bienvenido</span><span class="linea">a la mejor app de agendas de citas</span></h1>
+      <div class="btn-wrap"><button class="btn azul bloque" id="b-comenzar">Comenzar</button></div>
+    </div>
+  </section>
+
+  <!-- Correo -->
+  <section class="pantalla" id="p-correo">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-hola" data-atras data-ico="atras"></button></div>
+      <h1 class="t-xl e">Escribe tu correo</h1>
+      <p class="t-sub e" style="--i:1">Con él entras a tu negocio desde cualquier aparato.</p>
+      <input class="input grande e" style="--i:2" id="i-correo" type="email" inputmode="email" autocomplete="email" placeholder="Correo electrónico" autofocus>
+      <div class="aviso-error" id="err-correo"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <!-- Contraseña -->
+  <section class="pantalla" id="p-clave">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-correo" data-atras data-ico="atras"></button></div>
+      <h1 class="t-xl e">Tu contraseña</h1>
+      <p class="t-sub e" style="--i:1">Si es tu primera vez, con ella se crea tu cuenta.</p>
+      <input class="input grande e" style="--i:2" id="i-clave" type="password" autocomplete="current-password" placeholder="Contraseña" minlength="6" autofocus>
+      <div class="aviso-error" id="err-clave"></div>
+      <div class="paso-pie"><button class="btn azul bloque" id="b-clave">Entrar</button></div>
+    </form>
+  </section>
+
+  <!-- Confirmar correo (solo si Supabase lo pide) -->
+  <section class="pantalla" id="p-confirma">
+    <div class="paso">
+      <div class="paso-top"></div>
+      <div class="vi-grande e" data-ico="mensaje" data-t="30"></div>
+      <h1 class="t-xl e" style="--i:1">Revisa tu correo</h1>
+      <p class="t-sub e" style="--i:2">Te mandamos un enlace para confirmar tu cuenta. Ábrelo y regresa aquí.</p>
+      <div class="paso-pie"><button class="btn blanco bloque" data-ir="p-correo" data-atras>Usar otro correo</button></div>
+    </div>
+  </section>
+
+  <!-- Preguntas para configurar -->
+  <section class="pantalla" id="p-nombre">
+    <form class="paso" data-paso>
+      <div class="paso-top"><div class="barra-paso" style="--p:14%"><i></i></div></div>
+      <h1 class="t-xl e">¿Cómo se llama tu negocio?</h1>
+      <p class="t-sub e" style="--i:1">Así lo verán tus clientes al reservar.</p>
+      <input class="input grande e" style="--i:2" id="i-nombre" maxlength="80" autocomplete="organization" placeholder="Nombre del negocio" autofocus>
+      <div class="aviso-error" id="err-nombre"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-giro">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-nombre" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:28%"><i></i></div></div>
+      <h1 class="t-xl e">¿A qué se dedica?</h1>
+      <p class="t-sub e" style="--i:1">Elige el giro de tu negocio.</p>
+      <div class="opciones e" style="--i:2" id="giros"></div>
+      <div class="otro-giro" id="otro-giro" hidden>
+        <input class="input" id="i-giro" maxlength="60" placeholder="Escribe tu giro">
+      </div>
+      <div class="aviso-error" id="err-giro"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-duracion">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-giro" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:43%"><i></i></div></div>
+      <h1 class="t-xl e">¿Cuánto dura cada cita?</h1>
+      <p class="t-sub e" style="--i:1">Con esto se arman tus horarios para que no se encimen.</p>
+      <div class="chips chips-grandes e" style="--i:2" id="duraciones"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-horario">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-duracion" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:57%"><i></i></div></div>
+      <h1 class="t-xl e">¿Qué días abres?</h1>
+      <p class="t-sub e" style="--i:1">Y a qué hora. Después lo puedes cambiar por día.</p>
+      <div class="semana e" style="--i:2" id="semana"></div>
+      <div class="horas-ab e" style="--i:3">
+        <label class="campo"><span>Abre</span><select class="input" id="i-abre"></select></label>
+        <label class="campo"><span>Cierra</span><select class="input" id="i-cierra"></select></label>
+      </div>
+      <div class="aviso-error" id="err-horario"></div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-capacidad">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-horario" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:71%"><i></i></div></div>
+      <h1 class="t-xl e">¿Cuántas citas atiendes a la vez?</h1>
+      <p class="t-sub e" style="--i:1">Si trabajan dos personas, pon 2.</p>
+      <div class="contador e" style="--i:2">
+        <button type="button" data-cap="-1" aria-label="Menos" data-ico="menos"></button><b class="num" id="cap">1</b><button type="button" data-cap="1" aria-label="Más" data-ico="mas"></button>
+      </div>
+      <div class="paso-pie"><button class="btn azul bloque">Continuar</button></div>
+    </form>
+  </section>
+
+  <section class="pantalla" id="p-whats">
+    <form class="paso" data-paso>
+      <div class="paso-top"><button type="button" class="ico-btn" data-ir="p-capacidad" data-atras data-ico="atras"></button><div class="barra-paso" style="--p:86%"><i></i></div></div>
+      <h1 class="t-xl e">¿A qué WhatsApp te avisan?</h1>
+      <p class="t-sub e" style="--i:1">Tus clientes te mandarán aquí su reserva.</p>
+      <input class="input grande e" style="--i:2" id="i-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="Número a 10 dígitos" maxlength="16" autofocus>
+      <div class="aviso-error" id="err-whats"></div>
+      <div class="paso-pie"><button class="btn azul bloque" id="b-crear">Listo, entrar</button></div>
+    </form>
+  </section>
+
+  <!-- App principal -->
+  <section class="pantalla app" id="p-app">
+    <header class="app-top">
+      <div class="app-top-in">
+        <button class="ico-btn" id="b-enlace" aria-label="Tu enlace" data-ico="enlace"></button>
+        <div class="app-titulo"><h1 class="t-md" id="titulo">Hoy</h1><span class="t-mini" id="subtitulo"></span></div>
+        <button class="ico-btn" id="b-hoy" aria-label="Ir a hoy" data-ico="calendario"></button>
+      </div>
+      <div class="dias" id="dias"></div>
+    </header>
+
+    <main class="app-main">
+      <!-- Agenda -->
+      <div class="vista" id="v-agenda">
+        <div class="resumen" id="resumen"></div>
+        <div class="lista" id="lista"></div>
+      </div>
+      <!-- Pendientes -->
+      <div class="vista" id="v-pendientes" hidden>
+        <div class="lista" id="lista-pend"></div>
+      </div>
+      <!-- Plan -->
+      <div class="vista" id="v-plan" hidden></div>
+      <!-- Ajustes -->
+      <div class="vista" id="v-ajustes" hidden></div>
+    </main>
+
+    <nav class="barra-nav">
+      <button class="nav-b on" data-vista="agenda"><span data-ico="calendario"></span><small>Agenda</small></button>
+      <button class="nav-b" data-vista="pendientes"><span data-ico="bandeja"></span><small>Por aceptar</small><i class="badge" id="badge" hidden></i></button>
+      <button class="nav-mas" id="b-agregar" aria-label="Agregar reserva" data-ico="mas" data-t="26" data-g="2.2"></button>
+      <button class="nav-b" data-vista="plan"><span data-ico="corona"></span><small>Plan</small></button>
+      <button class="nav-b" data-vista="ajustes"><span data-ico="ajustes"></span><small>Ajustes</small></button>
+    </nav>
+  </section>
+</div>
+
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="js/comun.js?v=1"></script>
+<script src="js/negocio.js?v=1"></script>
+</body>
+</html>
